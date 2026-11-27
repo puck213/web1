@@ -1,0 +1,169 @@
+/* =========================================================
+   ✏️ 색상 바꾸기: 아래 변수 값만 바꾸면 사이트 전체 색이 바뀌어요
+   ========================================================= */
+:root {
+  --bg: #ffffff;          /* 배경색 */
+  --bg-soft: #f3f7ff;     /* 섹션·카드 배경색 */
+  --text: #1f2937;        /* 기본 글자색 */
+  --text-sub: #6b7280;    /* 보조 글자색 */
+  --accent: #2563eb;      /* 포인트 색 (파랑) */
+  --accent-soft: #dbeafe; /* 태그 배경색 */
+  --border: #e5e7eb;      /* 테두리 색 */
+  --todo: #b45309;        /* [안내 문구] 글자색 */
+  --todo-bg: #fef3c7;     /* [안내 문구] 배경색 */
+}
+
+/* 다크 모드일 때의 색상 (버튼을 누르면 body에 dark 클래스가 붙어요) */
+body.dark {
+  --bg: #0f172a;
+  --bg-soft: #1e293b;
+  --text: #e5e7eb;
+  --text-sub: #94a3b8;
+  --accent: #60a5fa;
+  --accent-soft: #1e3a8a;
+  --border: #334155;
+  --todo: #fcd34d;
+  --todo-bg: #422006;
+}
+
+/* ===================== 기본 설정 ===================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; } /* 메뉴를 누르면 부드럽게 이동 */
+
+body {
+  /* ✏️ 글꼴 바꾸기 */
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+  word-break: keep-all; /* 한글 단어가 중간에 끊기지 않게 */
+}
+
+a { color: var(--accent); text-decoration: none; }
+
+/* [안내 문구] 표시 — 내용을 채우면 class="todo"를 지워 주세요 */
+.todo {
+  color: var(--todo);
+  background: var(--todo-bg);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+/* ===================== 상단 메뉴 ===================== */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.nav {
+  max-width: 960px; margin: 0 auto;
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.logo { font-weight: 800; font-size: 1.15rem; color: var(--text); }
+.menu { display: flex; gap: 18px; list-style: none; margin-left: auto; }
+.menu a { color: var(--text-sub); font-weight: 600; }
+.menu a:hover { color: var(--accent); }
+.theme-toggle {
+  border: 1px solid var(--border); background: var(--bg-soft);
+  border-radius: 999px; width: 40px; height: 40px;
+  font-size: 1.1rem; cursor: pointer;
+}
+
+/* ===================== 첫 화면 ===================== */
+.hero {
+  max-width: 960px; margin: 0 auto;
+  padding: 110px 20px 90px;
+  text-align: center;
+}
+.hero-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+.hero h1 { font-size: 2.4rem; line-height: 1.3; margin-bottom: 16px; }
+.accent { color: var(--accent); }
+.tagline { font-size: 1.15rem; color: var(--text-sub); margin-bottom: 32px; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent); color: #fff;
+  padding: 12px 26px; border-radius: 999px; font-weight: 700;
+  transition: transform 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+/* ===================== 공통 섹션 ===================== */
+.section {
+  max-width: 960px; margin: 0 auto;
+  padding: 70px 20px;
+  scroll-margin-top: 70px; /* 메뉴로 이동할 때 제목이 메뉴에 가리지 않게 */
+}
+.section h2 { font-size: 1.8rem; margin-bottom: 28px; }
+.section h2::after {
+  content: ""; display: block;
+  width: 48px; height: 4px; margin-top: 8px;
+  background: var(--accent); border-radius: 2px;
+}
+
+/* 소개·기술 상자 */
+.about-grid, .skills-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+}
+.about-item, .skill-box {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px;
+}
+.about-item h3, .skill-box h3 { margin-bottom: 10px; }
+
+/* 태그 (도구 이름) */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.tags li {
+  background: var(--accent-soft); color: var(--text);
+  padding: 4px 12px; border-radius: 999px; font-size: 0.95rem;
+}
+.tags li.todo { background: var(--todo-bg); color: var(--todo); }
+.tags.small li { font-size: 0.82rem; padding: 2px 10px; }
+
+/* ===================== 프로젝트 카드 ===================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08); }
+.card-emoji { font-size: 2rem; }
+.card-desc { color: var(--text-sub); }
+.card-link { margin-top: auto; font-weight: 700; }
+
+/* ===================== 연락처 ===================== */
+.contact { text-align: center; }
+.contact h2::after { margin-left: auto; margin-right: auto; }
+.contact p { color: var(--text-sub); margin-bottom: 24px; }
+.contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+/* ===================== 맨 아래 ===================== */
+.site-footer {
+  text-align: center; padding: 30px 20px;
+  color: var(--text-sub); font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ===================== 휴대폰 화면 (폭 640px 이하) ===================== */
+@media (max-width: 640px) {
+  .nav { flex-wrap: wrap; gap: 10px; }
+  .menu {
+    order: 3; width: 100%; margin-left: 0;
+    justify-content: space-between; gap: 8px; font-size: 0.95rem;
+  }
+  .theme-toggle { margin-left: auto; }
+  .hero { padding: 70px 20px 60px; }
+  .hero h1 { font-size: 1.8rem; }
+  .about-grid, .skills-grid { grid-template-columns: 1fr; }
+  .section { padding: 50px 20px; scroll-margin-top: 110px; }
+}
